@@ -43,10 +43,27 @@ dialog{color:inherit;width:min(90%,490px);padding:28px;max-height:85dvh;text-ali
 .authors dd{margin:3px 0 0;font:bold 19px Georgia,serif;color:#44182c}
 @media(max-width:600px){.authors{flex-direction:column;gap:10px}}
 #panel:has(#finish:not([hidden])){max-height:min(75dvh,calc(92dvh - 100px));overscroll-behavior:contain;touch-action:pan-y}
+/* Wewnętrzny monolog Bożenki */
+.thought-cloud{display:none}
+#panel.thought{background:transparent;border-color:transparent;box-shadow:none;color:#382652}
+.thought .thought-cloud{display:block;position:absolute;inset:-5% -1.5%;width:103%;height:110%;overflow:visible;pointer-events:none;z-index:-1;filter:drop-shadow(0 6px 9px #28133655)}
+.thought-cloud path,.thought-cloud use{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#panel.thought #name{border-color:#fdf8ff;box-shadow:0 2px 0 #46285e;color:white}
+#panel.thought #words{font-style:italic}
+#panel.thought #more{color:#653b89}
+#panel.thought:before,#panel.thought:after{content:"";position:absolute;left:36%;top:-31px;width:19px;height:14px;border:2px solid #714894;box-shadow:0 0 0 2px #fffaff;background:#f3edff;border-radius:50%;transform:rotate(-18deg);pointer-events:none}
+#panel.thought:after{width:9px;height:8px;top:-50px;margin-left:-13px}
+#panel.thought.solo:before,#panel.thought.solo:after{left:50%}
+@media(max-width:650px){#panel.thought:before,#panel.thought:after{left:56%}#panel.thought #more{right:10%}}
+@media(max-height:550px){#panel.thought:before,#panel.thought:after{scale:.75;top:-23px}#panel.thought:after{top:-37px}#panel.thought #more{right:7%}}
 </style></head>
 <body><main id="stage" class="title"><div id="bg"></div><div id="home" aria-label="Łeb jak sklep — A Very Polish Dating Sim"><div id="actions"><button id="resume" class="primary">▶ Kontynuuj</button><button id="start">♥ Nowa gra</button><button id="album">Zakończenia</button></div></div>
 <div id="play" hidden><div id="cast"></div><header><div id="where"></div><nav><button id="prev">↶ Wstecz</button><button id="log">Wybory</button><button id="menu">Menu</button></nav></header>
-<section id="panel" aria-live="polite"><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="credits" hidden>„Serce to jedyny sklep, w którym najtrudniej powiedzieć: poproszę.”<small>— Bożenka</small>
+<section id="panel" aria-live="polite"><svg aria-hidden="true" class="thought-cloud" viewBox="0 0 1000 200" preserveAspectRatio="none">
+<defs><path id="cloud-outline" d="M25 51 Q16 10 92 16 Q145 -3 212 14 Q270 -4 330 13 Q391 -4 448 13 Q518 -6 580 13 Q650 -4 701 13 Q767 -4 829 13 Q883 0 921 16 Q989 9 977 53 Q1009 74 985 109 Q1007 148 968 157 Q974 194 902 183 Q850 205 790 185 Q733 204 673 186 Q610 205 541 186 Q474 204 410 186 Q352 205 285 185 Q228 205 157 185 Q110 199 79 183 Q18 193 25 155 Q-8 140 16 103 Q-6 69 25 51Z"/></defs>
+<use href="#cloud-outline" fill="#fffaff" stroke="#fffaff" stroke-width="9"/>
+<use href="#cloud-outline" fill="#f3edff" stroke="#714894" stroke-width="2.7"/>
+</svg><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="credits" hidden>„Serce to jedyny sklep, w którym najtrudniej powiedzieć: poproszę.”<small>— Bożenka</small>
 <dl class="authors">
  <div><dt>Pomysł:</dt><dd>Nieduży Wójt</dd></div>
  <div><dt>Wykonanie:</dt><dd>Dżepetto</dd></div>
@@ -318,7 +335,7 @@ b Inne. I dopisz, że będę brała ślub z najładniejszą dziewczyną na całe
 z Na całej Ochocie? Po pięciu latach? Ja się spodziewałam przynajmniej Mazowsza!
 n Całuję ją, zanim zdąży doliczyć sąsiednie województwa. Paragon ciągnie za przedłużacz. Po raz pierwszy od pięciu lat obie mamy wolną niedzielę.
 #Dwie współlokatorki i Paragon`.split(/\r?\n/),$=id=>document.getElementById(id)
-const names={b:'Bożenka',z:'Żabka',w:'Wólczytom',j:'Jurko',n:'Moje myśli'},colors={b:'#ac2240',z:'#09654b',w:'#392540',j:'#285282',n:'#7d354a'}
+const names={b:'Bożenka',z:'Żabka',w:'Wólczytom',j:'Jurko',n:'Moje myśli'},colors={b:'#ac2240',z:'#09654b',w:'#392540',j:'#285282',n:'#674286'}
 const endings=story.filter(x=>x.startsWith('#')).map(x=>x.slice(1))
 function read(k,d){try{return JSON.parse(localStorage.getItem('ljs1'+k))??d}catch{return d}}
 function save(k,d){try{localStorage.setItem('ljs1'+k,JSON.stringify(d))}catch{}}
@@ -410,7 +427,7 @@ function render(){
  for(let img of $('cast').children)img.className=!done&&!ask&&who!=='n'&&img.dataset.p!==who?'dim':''
  $('name').textContent=done?'♥  Koniec':ask?'Twój wybór':names[who]
  $('name').style.backgroundColor=colors[who]
- $('panel').className=ask||done?'ask':''
+ $('panel').className=ask||done?'ask':kind==='n'?(place.split(' ')[0].length===1?'thought solo':'thought'):''
  $('words').textContent=done?'♥  '+msg+'  ♥':msg
  $('words').animate?.([{opacity:.25},{opacity:1}],{duration:155})
  $('more').hidden=ask||done;$('credits').hidden=$('finish').hidden=!done;$('prev').disabled=!state.i;$('options').replaceChildren()
