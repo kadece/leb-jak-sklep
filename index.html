@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Łeb jak sklep — A Very Polish Dating Sim</title>
+<meta name="theme-color" content="#591838">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Łeb jak sklep">
+<meta property="og:description" content="A Very Polish Dating Sim">
+<meta property="og:url" content="https://kadece.github.io/leb-jak-sklep/">
+<meta property="og:image" content="https://kadece.github.io/leb-jak-sklep/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Łeb jak sklep — A Very Polish Dating Sim">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#44182c;background:#301329;font:16px 'Segoe UI',sans-serif;overflow:hidden}button{font:inherit;font-weight:700;color:inherit;cursor:pointer;background:#fff3d8;border:2px solid #fff4d8;border-radius:40px;padding:.65em 1.15em;box-shadow:0 3px 0 #71233b,0 5px 16px #30132936;transition:transform .18s,background .18s}button:active{transform:translateY(2px)}button:focus-visible{outline:4px solid #ffbc49}button:disabled{opacity:.55;cursor:default}
+.primary,#name{background:#af183a;color:#fff4dc}button:hover:enabled{background:#ffcf80;color:#57162f}
+[hidden]{display:none!important}main,#bg,#home,#play,#leaves{position:absolute;inset:0;overflow:hidden}main{height:100dvh}#bg{background:center/cover;transition:opacity .3s}#bg:after,#home:after{content:"";position:absolute;inset:0;background:linear-gradient(#2b0d292e,transparent 25%,transparent 60%,#37122b82)}
+#home{background:center/contain no-repeat;z-index:4;display:grid;align-items:end;justify-items:center}#home:after{background:linear-gradient(transparent 77%,#381228bf);pointer-events:none}
+main.title #bg{filter:blur(16px) brightness(.53);transform:scale(1.09)}
+#actions,nav,header,#finish{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+#actions{position:relative;z-index:2;margin:0 8px 4.5dvh;font-size:clamp(16px,1.55vw,24px)}
+#actions button{padding:.68em 1.7em}#actions .primary{letter-spacing:.02em}
+#leaves{pointer-events:none;z-index:5}i{position:absolute;top:-6%;width:13px;height:7px;background:#ffb558;border-radius:90% 0;animation:fall 14s linear infinite;opacity:.76}
+@keyframes fall{to{transform:translate(-23vw,115vh) rotate(540deg)}}@keyframes breathe{50%{transform:translateY(4px) rotate(.3deg)}}@keyframes enter{from{opacity:0;transform:translateY(9px)}}@keyframes pulse{50%{transform:translateX(4px)}}
+#cast{display:flex;justify-content:space-evenly;position:absolute;inset:12% 4% auto;height:90%;pointer-events:none}
+#cast img{height:100%;max-width:49%;object-fit:contain;object-position:center top;animation:breathe 5s ease-in-out infinite;filter:drop-shadow(3px 6px 6px #29172655);transition:opacity .32s,filter .32s,scale .32s;transform-origin:50% 70%}
+#cast img+img{animation-delay:-2s}#cast .dim{filter:brightness(.77) saturate(.8);scale:.95}
+header{position:absolute;top:3%;left:3%;right:3%;justify-content:space-between;font-size:clamp(13px,1.2vw,18px);z-index:6}
+#where,nav button,#music{color:#fff3d7;background:#471631ed;border:1px solid #ffdcad;box-shadow:0 3px 10px #310b2330;border-radius:30px;padding:.55em 1em;font-weight:650}
+#music{position:absolute;right:3%;top:3%;z-index:8}nav{margin-right:65px;gap:7px}
+#panel,dialog{background:#fff7e6f7;border:3px solid #9a2440;border-radius:24px;box-shadow:0 0 0 4px #ffedc9,0 10px 40px #2b0e2b61}
+#panel{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:min(88%,1060px);padding:clamp(24px,4vh,44px) 5% 25px;min-height:23%;cursor:pointer;z-index:6}
+#name{position:absolute;top:-1.3em;left:4%;font:bold italic clamp(18px,1.7vw,26px) Georgia,serif;padding:.4em 1.5em;border:3px solid #fff1ca;box-shadow:0 2px 0 #801d37;border-radius:35px;transform:rotate(-2deg)}
+#words{font:500 clamp(18px,1.62vw,26px)/1.46 Georgia,serif;white-space:pre-line}#more{position:absolute;bottom:.6em;right:1.6em;color:#ad1f44;font-size:14px;font-weight:bold;animation:pulse 1.6s infinite}
+#options{display:grid;gap:10px;margin-top:12px}#options button{border:1px solid #cc826d;background:#ffe5cb;padding:.6em;box-shadow:0 2px #ac4b53}#options button:hover{background:#a8163d;color:white}#panel.ask{text-align:center;cursor:auto;padding-bottom:18px}#panel.ask #words{font-weight:bold}#finish{margin-top:16px}
+dialog{color:inherit;width:min(90%,490px);padding:28px;max-height:85dvh;text-align:center}dialog::backdrop{background:#33132b9e}dialog button{margin:5px;font-size:15px}h2{font:italic bold 30px Georgia;margin:0 0 .55em}p{line-height:1.6}#list{display:grid;gap:3px}#list button{text-align:left}
+@media(max-aspect-ratio:1/1){#home{background-position:center 31%;background-size:100% auto}#actions{flex-direction:column;margin-bottom:10dvh;font-size:18px;gap:14px}#cast{inset:19% 0 auto;height:70%}#cast img:only-child{max-width:80%}#cast img+img,#cast img:has(+img){max-width:55%;margin:0 -4%}header{display:block;top:2%}nav{justify-content:start;margin-top:9px}#music{top:2%;font-size:13px}#panel{width:91%;bottom:4%;padding:27px 5% 30px;min-height:28%}#where{width:fit-content}#words{font-size:clamp(16px,4.7vw,22px)}#options button{font-size:15px}#panel.ask{max-height:55%;overflow:visible}.ask #name{display:none}#finish{gap:7px;font-size:14px}}
+@media(max-height:550px){#actions{margin-bottom:3vh;font-size:14px;flex-direction:row;gap:7px}#actions button{padding:.45em 1em}#panel{bottom:4%;padding:16px 3% 18px;width:94%;min-height:26%}#name{font-size:14px;padding:.2em 1em}#words{font-size:15px;line-height:1.25}#more{font-size:11px;bottom:4px}#options{gap:5px;margin-top:6px}#options button,#finish button{font-size:13px;padding:5px}#cast{top:16%}#music,header{font-size:12px}#panel.ask{padding:10px;max-height:72%}.ask #name{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main id="stage" class="title"><div id="bg"></div><div id="home" aria-label="Łeb jak sklep — A Very Polish Dating Sim"><div id="actions"><button id="resume" class="primary">▶ Kontynuuj</button><button id="start">♥ Nowa gra</button><button id="album">Zakończenia</button></div></div>
+<div id="play" hidden><div id="cast"></div><header><div id="where"></div><nav><button id="prev">↶ Wstecz</button><button id="log">Wybory</button><button id="menu">Menu</button></nav></header>
+<section id="panel" aria-live="polite"><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="finish" hidden><button id="retry">Zmień wybór</button><button id="endmenu" class="primary">Do menu</button></div></section></div>
+<div id="leaves"></div><button id="music" aria-label="Muzyka" title="Włącz lub wycisz muzykę">♫</button>
+<dialog id="modal"><h2 id="heading"></h2><div id="list"></div><p id="info"></p><button id="close" class="primary">Wróć</button></dialog></main>
+<script>
+const art={"b":"b.webp","d":"d.webp","z":"z.webp","n":"n.webp","w":"w.webp","m":"m.webp","j":"j.webp","r":"r.webp","k":"k.webp","cover":"cover.webp"},story=`@k 1 października • Kampus
+n Pierwszą rzeczą, jaką zrobiłam w Warszawie, było przeproszenie automatu biletowego. Druga to telefon do mamy, że wszystko świetnie.
+b Mamo, no widzę Pałac Kultury. Tak, z tej strony też ma zegar. Mamo, ja się spóźnię na inaugurację.
+n Mam dwadzieścia jeden lat, na imię Bożena i od trzech pokoleń sprzedaję wszystko od kajzerek po płyn hamulcowy. Dziś zaczynam gospodarkę przestrzenną.
+n W podaniu o akademik, w rubryce „szczególne potrzeby”, wpisałam szerokość futryny. Ktoś w dziekanacie dopisał ołówkiem „bokiem?”.
+b Bokiem to ja już przeżyłam całe liceum.
+@kz 1 października • Pod bramą
+z Ej, pomarańczowa! Jak na inaugurację, to w drugą stronę. Tam masz komisję dyscyplinarną. Chociaż widzę, że już za kratami.
+b A ty co, straż miejska? Zielone się zgadza, bezczelność też.
+n Dziewczyna z neonem zamiast grzywki parska tak, że wypada jej z dłoni kubek. Łapię go dolnym stopniem. Nawet nie rozlałam.
+z Żabka. Trzeci rok, drugi raz. Daj tę torbę, pokażę ci skrót. Czym ty ją wypchałaś, resztą w miedzi?
+b Słoiki, przedłużacz, żelazko. I siedem kilo jabłek. Mama się bała, że w Warszawie nie będzie.
+z A są? Bo od czerwca żyję na kawie i komplementach. Z tym drugim mogłabyś mi trochę pomóc.
+?Co jej odpowiem?|zMasz piękny uśmiech. Świeci na pół Ochoty.|bMasz jabłko. Na początek.|bWystarczy mi numer sali.
+1z No proszę. Jeszcze nie dostałaś legitymacji, a już umiesz podrywać na zniżkę studencką.
+1n Podaje mi ramię. Przez pięć minut cała lewa strona mojej elewacji jest zielona. Sprawdzam w każdej szybie, czy nadal.
+2z Szara reneta! Moja babcia robiła z nich szarlotkę. Oficjalnie zapominam, że nazwałaś mnie strażą miejską.
+2n Wyciera jabłko o marynarkę i chowa do torebki obok perfum. Na zamku dynda pluszowy biały piesek.
+3z Dwanaście. A skrót prowadzi przez jedenaście, więc jak wejdziesz w środek obrony doktoratu, to bij brawo razem z resztą.
+3n Oczywiście wchodzę na obronę. Po dwudziestu minutach wiem więcej o suburbanizacji Radomia niż o własnym planie zajęć.
+@kj 1 października • Po inauguracji
+j Bożenka! Stój, bo ci się toczy!
+n Toczy się słoik ogórków. Zatrzymuje go but numer czterdzieści siedem. Nad butem dżinsy, koszula w kratę i dwie tony znajomej blachy falistej.
+b Jurko?! Jezus Maria, ty miałeś być w Radomiu!
+j Byłem. Na przesiadce. Dostałem się na technologię drewna. Chciałem ci powiedzieć w autobusie, ale spałaś od samego ronda.
+b Jechaliśmy tym samym autobusem przez trzy godziny i mnie nie obudziłeś?
+j Podłożyłem ci kurtkę pod rynnę. Stukała o szybę. Kierowca myślał, że coś z zawieszeniem.
+n Znamy się od pierwszej komunii. Na zdjęciu grupowym stoję za nim i widać mi tylko antenę. Od matury przysyła mi co rano zdjęcie wschodu słońca.
+j Zrobiłem ci półkę na te słoiki. Osiemdziesiąt szerokości. Jakbyś chciała, to wpadnę wieczorem z wiertarką.
+?Jak postawić sprawę z Jurkiem?|jChodź teraz. Zjemy ogórki na schodach.|bPółka tak. Tylko proszę, bez serduszek.
+1j Tu? Na tych reprezentacyjnych? Dobra. Tylko podłóżmy gazetę, bo jak chrzan wlezie w piaskowiec, to do wiosny będzie pachnieć.
+1n Siedzimy jak kiedyś na przystanku pod remizą. Przez chwilę mam nadzieję, że zaraz podjedzie nasz autobus i zabierze nas do domu.
+2j Frezowane były. Mogę zamontować drugą stroną do pokoju. Z tyłu jest zwykła sosna.
+2b Jurko, ja o nas. Lubię cię. Bardzo. Tylko nie tak, jak ty byś chciał.
+2j Aha. No. To dobrze, że mówisz. Z tą sosną dalej aktualne.
+@kw 1 października • Przy fontannie
+w Przepraszam. Czy to pani jest właścicielką czerwonej skrzynki pocztowej, która właśnie urwała mi guzik za sto osiemdziesiąt złotych?
+n Patrzę w dół. Z klapki na listy zwisa złoty guzik z herbem. Patrzę w górę. Dwa manekiny w smokingach patrzą na mnie z wyrzutem.
+b Mogę przyszyć. Mam nici, igły, guziki luzem i na listkach. Z herbem tylko strażackie.
+w Wólczytom. Garnitury na miarę, prawo zaocznie. W rodzinie wszyscy szyją, mnie jednemu udało się pójść w koszty reprezentacyjne.
+n Pachnie cedrem i pieniędzmi. Kiedy podaje mi marynarkę, zauważam, że pozostałe guziki są przyszyte porządnie. Ten wisiał na jednej nitce.
+?Coś mi tu nie gra.|wCzęsto tak pan łowi studentki?|bSto osiemdziesiąt za guzik? Robocizna dwieście.
+1w Zwykle wystarczy, że zapytam o godzinę. Ale z panią miałem przeczucie, że trzeba będzie się postarać.
+1b I tak siedzę na ławce, ceruję obcemu chłopu ubranie i jeszcze się z tego cieszę. Mama byłaby załamana.
+2w Wystawi mi pani fakturę? W tytule proszę wpisać „ratowanie wizerunku”. Ojciec ma na to osobny budżet.
+2n Płaci banknotem z Zygmuntem i odmawia reszty. Wsuwam mu do kieszeni sto dziewięćdziesiąt osiem złotych i paragon.
+w W piątek organizujemy bal na dachu akademika. Odpadła nam osoba od scenografii. Pani podobno chce projektować przestrzeń?
+b Jedną konkretną. Plac przed sklepem u nas na wsi. Wycięli lipę, zabrali ławki, zalali asfaltem. Teraz ludzie gadają na stojąco.
+w To niech pani zaprojektuje miejsce, z którego nikt nie będzie chciał wyjść. Mamy sto dwanaście złotych i dojście do palet.
+@dz 1 października • Akademik, pokój 214
+n Drzwi otwierają się do środka. Za nimi dziewczyna w zielonej marynarce maluje paznokcie na kolor opisany na buteleczce jako „rozwód w Monte Carlo”.
+z Ty! Wiedziałam, że los mi w końcu wynagrodzi to, że dwa lata mieszkałam z hurtownią rybną. Które chcesz łóżko?
+b To przy oknie. Muszę rano wystawić zioła na słońce. A ty masz w ogóle jakieś rzeczy poza tymi szpilkami?
+z W drugiej walizce mam niższe szpilki. I czajnik. Wstawiam wodę, ty opowiadaj, czemu masz na rękawie perfumy mojego byłego.
+b Wólczytom?! Przecież my się znamy od godziny. To znaczy ja z nim. To znaczy ja z tobą w sumie też.
+z Spokojnie, chodziliśmy ze sobą sześć tygodni. On ze mną cztery. Resztę dowiedziałam się z oznaczeń na zdjęciach.
+n Śmieje się, ale trzeci raz maluje ten sam paznokieć. W czajniku skacze kamień wielkości orzecha włoskiego.
+?O co ją zapytać?|bMyślisz, że mam u niego szanse?|zA ciebie kto wtedy przytulił?|bDa się odkamienić czajnik ogórkową?
+1z Kochana, u niego ma szansę nawet paczkomat, jeśli stoi na atrakcyjnej działce. Co wcale nie znaczy, że masz nie próbować.
+1n Zapisuje mi w telefonie numer do niego. Pod nazwą „Nie odbieraj 2”. Nie pytam, kto ma jedynkę.
+2z O kurczę. Czekaj, bo jak mi się teraz rozmaże tusz, to będę musiała iść na imprezę w okularach przeciwsłonecznych.
+2b Możesz się rozmazać. Mam płatki kosmetyczne. I mogę nadrobić to przytulanie, jeśli chcesz.
+2n Podchodzi bez słowa. Jej klimatyzator wibruje mi pod dłonią jak zadowolony kot. Woda gotuje się i stygnie.
+3z Nie wiem, ale w zeszłym roku gotowałam w nim jajka. Jak znajdziesz na dnie pieczątkę, to wolny wybieg.
+3n Próbujemy. Przez następne dwie godziny na korytarzu ustawia się kolejka z talerzami. Ktoś przynosi śmietanę.
+z Słyszałam o tym dachu. Jakbyś potrzebowała kogoś, kto potrafi w trzy minuty załatwić osiemdziesiąt metrów lampek, to znam dziewczynę.
+b Niech zgadnę. Ma pięć par szpilek i mieszka przy drzwiach?
+z Siedemnaście. Pięć to ja mam czarnych.
+@mj 2 października • Bar Mleczny Zorza
+n O ósmej rano Jurko siedzi już nad talerzem leniwych. Na serwetce rozrysował dach, zaznaczył strony świata i plamę po kompocie opisał jako „staw”.
+j Zmierzyłem windę. Paleta wejdzie po skosie, człowiek już nie. Musimy się zdecydować, co bardziej potrzebne na górze.
+b A gdyby zrobić przystanek? Taki jak nasz, zanim go wymienili na tę szklaną gablotę. Z długą ławką i tablicą odjazdów.
+j I z tym napisem, co go ktoś wyskrobał scyzorykiem? „Bożena plus niewyraźne równa się serce”?
+b Wiedziałam, że to ty! Tylko czemuś się zamazał?
+j Bo następnego dnia napisałaś pod spodem „proszę nie niszczyć mienia gminnego”. Uznałem, że odpowiedź jest dosyć jasna.
+n Śmieję się i nagle przypominam sobie, że tamtego lata naprawdę codziennie wracałam sprawdzić, czy ktoś się dopisał.
+j Wiesz, ja bym chciał robić takie meble, co ich nikt nie wyrzuca, jak się przeprowadza. Nawet jak się nie mieszczą.
+b U nas jest taki stół po dziadku. Żeby go wnieść, trzeba było wyjąć okno. Potem babcia przez trzydzieści lat jadła przy nim sama.
+j To zróbmy ławkę dla dwojga. Tylko trzeba ustalić, ile odstępu dać między ludźmi.
+?Szkicuję ławkę na odwrocie rachunku.|jNa dwa ramiona i ani centymetra więcej.|bNa trzy osoby. Zawsze ktoś się dosiądzie.
+1j To daj rękę. Muszę przymierzyć. No co? Jak źle wyliczę, to potem ktoś będzie siedzieć jednym półdupkiem w powietrzu.
+1n Przyciskamy łokcie do siebie. Jego ręka jest ciepła i pachnie żywicą. Czekam na motyle w brzuchu. Odzywają się leniwe.
+2j Słusznie. Jak siedzą dwie osoby na końcach, to ta trzecia ma najgorzej. Zrobię jej porządne oparcie.
+2n Rysuje trzy małe prostokąty. Środkowemu dorysowuje daszek nad wejściem i skrzynkę na listy. Nie komentuję.
+j Mam jeszcze jedno pytanie. Jak już zbuduję ten przystanek, to mogę na nim w piątek na ciebie zaczekać?
+b Możesz. Tylko proszę cię, nie rezygnuj przez to z całej imprezy.
+j Dobrze. Wezmę sobie sałatkę.
+@kw 2 października • Dziedziniec
+w Przystanek dla zakochanych! Genialne. Załatwiłem sponsora. W zamian za logo na rozkładzie mamy samochód z kierowcą i kolację dla dwojga.
+b A na co nam kierowca? Jurko ma busa. I od kiedy na zebraniu komitetu balowego są tylko dwie osoby?
+w Od kiedy pozostali członkowie komitetu uznali, że woleliby dostać pieniądze. Zresztą zobacz, gdzie cię zabieram.
+n Pokazuje mi zdjęcie stolika przy wielkim oknie. Daleko w dole widać dachy autobusów. Cena za przystawkę odpowiada wartości moich zapasów na zimę.
+w Po kolacji mogę cię przedstawić komuś z pracowni urbanistycznej. Robią teraz rynek w takim miasteczku pod Grójcem.
+b Znam ten projekt. Wycięli wszystkie drzewa, wstawili dwie donice i nazwali to sadem pamięci.
+w Właśnie dlatego przydałby im się ktoś taki jak ty. Ja potrafię wejść do każdego gabinetu. Ty wiedziałabyś, co w nim powiedzieć.
+?Jak odpowiem na zaproszenie?|wDobra. Ale prezentację placu zrobię po swojemu.|bZabierz mnie na frytki. Bez znajomości.
+1w Na to liczę. A jak szef zapyta o te donice, to powiedz mu dokładnie to, co mnie. Tylko poczekaj, aż przełknie.
+1n Przez całe popołudnie rysuję na kalce korony lip. Po raz pierwszy ktoś potraktował mój pomysł tak poważnie, że muszę go porządnie przygotować.
+2w Znam budkę przy Hali Mirowskiej. Tylko obiecaj, że tego nikomu nie powiesz. Mam tam pieczątkę na dziesiątą porcję.
+2n W kolejce oddaje mi swój płaszcz. W kieszeni znajduję kartonik z dziewięcioma pieczątkami. Dziesiątą frytkę dostajemy gratis i dzielimy na pół.
+@nw 2 października • Ostatni tramwaj
+n Wieczorem pada. Wólczytom trzyma nade mną parasol, choć sam ma dach kryty blachą na rąbek. Krople dzwonią o jego kominy.
+w Jak byłem mały, ojciec zabierał mnie w niedzielę do salonu. Siadaliśmy w witrynie i zgadywaliśmy, dokąd idą ludzie.
+w Każdemu wymyślałem coś fajnego. Ten jedzie nad morze. Ta niesie w torbie szczeniaka. A potem wracaliśmy do domu i ojciec otwierał laptop.
+b A dokąd my idziemy, jakbyś nas teraz zobaczył przez szybę?
+w Na dworzec. Ona ma dwa bilety do Wiednia, on nie ma szczoteczki do zębów, ale pierwszy raz w życiu niczego nie chce przełożyć na poniedziałek.
+n Pochyla się tak blisko, że jeden z manekinów dotyka nosem mojej kraty. Wtedy w jego kieszeni odzywa się bardzo wesoła marimba.
+w Tak, skarbie. Nie, jestem z księgową. W piątek? Pewnie. Też tęsknię.
+b Księgowa?
+w Jakbym powiedział, że ze śliczną dziewczyną, to musiałbym do rana tłumaczyć, że to sprawy uczelniane.
+?Zatrzymuję się pod wiatą.|bZadzwoń jeszcze raz. Przedstaw nas.|wA są uczelniane?
+1n Wyciąga telefon. Przez moment naprawdę wierzę, że zadzwoni. Potem otwiera aplikację i zamawia mi taksówkę w klasie premium.
+1w Daj mi do piątku. Muszę parę spraw ułożyć w odpowiedniej kolejności. I wiem, jak to brzmi.
+2w Od jakiejś godziny mam szczerą nadzieję, że nie. Za to od dwóch minut wiem, że jestem kompletnym idiotą.
+2b To całe szczęście, bo już się bałam, że będę ci musiała to delikatnie uświadomić.
+n Odjeżdżam sama. Zza tylnej szyby widzę, jak stoi na deszczu. Parasol wciąż trzyma wyciągnięty w bok, tam gdzie przed chwilą byłam.
+@nz 2 października • Nocny pod akademikiem
+z Pięknie. Wyglądasz, jakby cię ktoś przeciągnął przez myjnię razem z maluchem. Chodź pod daszek, mam gorącą czekoladę.
+b Co ty tu robisz o pierwszej? Miałaś być na otwarciu tego modnego klubu w dawnej kotłowni.
+z Byłam. Muzyka jak przy wymianie pionów, drinki po sześć dych. W dodatku zobaczyłam twoją relację z parasolem. Pomyślałam, że kupię dwie.
+b Nawet nie widać było, kto go trzyma.
+z Bożena, ja ten parasol kupiłam. Na rocznicę miesiąca. Młoda byłam, głupia, miałam punkty na karcie.
+n Podaje mi kubek. Na wieczku narysowała palcem w piance dwa kominy. Jeden ma antenę wygiętą dokładnie jak moja.
+z Wiesz, czego mi najbardziej brakowało po rozstaniu? Że jak wracałam z imprezy, to nie miałam komu opowiedzieć, kto się na niej z kim lizał.
+b Ale przecież znasz pół Warszawy.
+z I właśnie dlatego drugie pół wie o mnie wszystko. Czasem bym chciała powiedzieć coś jednej osobie i żeby rano dalej wiedziała tylko ona.
+?Przysuwam się pod daszek.|zMożemy mieć coś tylko dla siebie.|bChcesz, żebym pogadała z Wólczytomem?
+1z No dobra. Jak mi się ktoś naprawdę podoba, to sprawdzam w internecie, ile się jedzie nocnym od niej do mnie.
+1b I ile ci wyszło?
+1z Sześć sekund. Pod warunkiem, że nie potknę się o ten twój cholerny przedłużacz.
+1n Patrzę w kubek, żeby nie zauważyła, że właśnie zapaliłam wszystkie światła. Nawet w magazynku, gdzie od Wielkanocy nie ma żarówki.
+2z Broń Boże. On i tak jest przekonany, że wszystkie nasze rozmowy są o nim. Właśnie pobiłyśmy rekord, cztery minuty piętnaście.
+2n Włączamy stoper i próbujemy dobić do dziesięciu. W siódmej minucie przegrywam, bo pytam, ile kosztował parasol.
+z Chodź. Jutro mam zaliczenie z planowania transportu. Jak jeszcze raz obleję, to będę musiała zostać w Warszawie na zawsze.
+b A nie chcesz?
+z Zapytaj mnie w piątek.
+@dj 3 października • Próba generalna
+n Budzi mnie dźwięk piłki do metalu. Przez trzy sekundy jestem pewna, że znowu śpię u siebie w domu, a tata wreszcie zabrał się za antenę.
+j Dzień dobry. Żabka mnie wpuściła. Twoja półka wisi, a to, co słyszysz, to prace ratunkowe przy rozkładzie jazdy.
+b Jurko, jest siódma dziesięć. Czemu w moim pokoju stoi prawdziwy znak przystankowy? I dlaczego jest na nim nazwa naszej wsi?
+j Zadzwoniłem do gminy. Leżał za hydrofornią. Wczoraj pojechałem po niego po zajęciach. Pani sekretarz kazała cię pozdrowić.
+n Na odwrocie blachy wciąż jest naklejka z numerem telefonu do zespołu weselnego „Szał Ciał”. Pod nią kawałek starego rozkładu.
+b Szesnasta czterdzieści. Ostatni kurs. Pamiętasz, jak nam raz uciekł i szliśmy jedenaście kilometrów piechotą?
+j Pamiętam. Miałaś buty po siostrze, o numer za małe. Po trzech kilometrach dałem ci swoje i szedłem w skarpetkach.
+b A potem twoja mama przez miesiąc mówiła na mnie „ta od grzybicy”. Do dziś mi głupio.
+j Bożenka, on nam nie uciekł. Ja ci powiedziałem, że jest o siedemnastej. Chciałem z tobą wracać jak najdłużej.
+?Tyle lat byłam pewna, że to wina PKS-u.|jTy romantyczny kretynie. Mogłeś zapytać.|bWiesz, że miałam potem bąble przez tydzień?
+1j Mogłem. Dzisiaj już pytam. Czy jak się skończy ten cały bal, to pójdziesz ze mną jeszcze kawałek?
+1b Kawałek mogę. Ale jak powiem, że chcę wracać, pokażesz mi prawdziwy rozkład.
+2j Wiem. Przepraszam. Miałem szesnaście lat i w głowie wielki plan. Twoje nogi jakoś mi w tym planie umknęły.
+2n Kładzie przede mną bilet miesięczny. Na moją trasę. Nie wiem, co się mówi chłopakowi, który po pięciu latach oddaje ci jedenaście kilometrów.
+j Ja cię kocham, Bożenka. Mówię teraz, bo wieczorem jak włączą muzykę, to będę musiał krzyczeć. A nie chcę, żeby to zabrzmiało jak pretensja.
+b Nie umiem ci odpowiedzieć tym samym. Myślałam, że jak tu przyjadę, to w końcu będę wiedzieć, czego chcę.
+j Ja też myślałem, że będę robił stoły. A od poniedziałku mamy sześć godzin chemii klejów. Możemy chwilę nie wiedzieć.
+@mw 3 października • Obiad na koszt firmy
+n Wólczytom siedzi pod ceratową tabliczką „NACZYNIA ODNOSIMY DO OKIENKA”. Przed nim cztery porcje pierogów i teczka z moim nazwiskiem.
+w Mam dobrą wiadomość. Sponsor zobaczył twoje rysunki i chce postawić takie przystanki w pięciu miejscowościach. Zaczynamy od twojej.
+b Naprawdę? Na tym placu przed sklepem? Przecież tam nawet na kosz na śmieci od trzech lat gmina nie ma pieniędzy.
+w Na koszt firmy. Podpisujesz zgodę na wykorzystanie projektu, ja załatwiam resztę. Przeczytaj spokojnie, zamówiłem jeszcze naleśniki.
+n Na pierwszej stronie widzę swój szkic. Na drugiej parking na czterdzieści miejsc. Na trzeciej w miejscu naszego sklepu stoi prostokąt opisany „etap II”.
+b A w tym drugim etapie co się właściwie dzieje z moją mamą?
+w Dostaje pieniądze, za które może wreszcie odpocząć. Sama mówiła przez telefon, że ma dosyć wstawania o czwartej.
+b Dzwoniłeś do mojej mamy?
+w Chciałem ci zrobić niespodziankę. Bożena, przecież sama uciekłaś stamtąd przy pierwszej okazji. Naprawdę chcesz wracać do sprzedaży pasztetowej na zeszyt?
+n Mam ochotę cisnąć w niego talerzem. Najbardziej za to, że pamiętam, jak w autobusie obiecałam sobie dokładnie to samo.
+?Co zrobię z umową?|bDorysuję na parkingu nasz sklep i osiem lip.|wOddam ją. Niech sam zdecyduje, po czyjej jest stronie.
+1b Tu będzie cień. Tu ławka. Tutaj mama, jeśli będzie chciała. A tu może sobie twój tata zaparkować. Rower.
+1n Milczy, po czym wyjmuje z kieszeni złote pióro i dorysowuje stojak na drugi rower. Po raz pierwszy widzę, jak trzęsie mu się ręka.
+2w Gdybyś wiedziała, ile mnie kosztuje każde „nie” powiedziane ojcu, to byś nie stawiała sprawy tak lekko.
+2b Wiem, ile mnie kosztowałoby to jedno „tak”. A znamy się dopiero od wtorku.
+w Dobra. Dziś na dachu żadnego logo. Nie wiem, co zrobię jutro, ale dzisiaj chcę z tobą zatańczyć. Wolno mi chociaż tyle?
+n Zanim odpowiem, telefon wibruje. Wiadomość od Żabki. „SOS. Przynieś suszarkę, taśmę i coś, w czym można godnie umrzeć”.
+@dz 3 października • Godzina do balu
+z Nie śmiej się. Przykleiłam sobie osiemdziesiąt metrów lampek do szyldu. Chciałam sprawdzić, czy działają, a potem zadzwoniła mama.
+b Działają. Z przystanku widziałam, jak mrugasz w rytm „Białego misia”. Siadaj na łóżku i nie ruszaj klimatyzatorem.
+n Rozgrzewam klej suszarką. Żabka siedzi wyjątkowo cicho. Na poduszce obok niej widzę otwarty zeszyt do hiszpańskiego i dwa bilety do kina.
+b Na co idziesz?
+z Na przegląd starych romansideł. W niedzielę. Kupiłam dwa, bo jestem optymistką, a jeszcze pół godziny temu potrafiłam wyjść przez drzwi.
+b A hiszpański? Też z optymizmu?
+z Babcia mieszka pod Walencją. Wysyła mi zdjęcia pomarańczy, jak tylko w Polsce zaczyna się sezon grzewczy. Wredna po mnie.
+n Odwijam ostatni kabel. Żabka łapie mnie za nadgarstek. Na paznokciu ma maleńki odprysk różowego lakieru, dokładnie w kształcie Polski bez Helu.
+z Bożenka, obiecaj, że jak cię o coś zapytam, to jutro dalej będziemy mogły razem zjeść śniadanie.
+?Wyłączam suszarkę.|bJasne. Przyjaciółki na zawsze, co?|zJeśli chodzi o kino, chciałabym, żeby to była randka.
+1z No. Przyjaciółki. Chciałam spytać, czy pożyczysz mi tę twoją broszkę w truskawki. Do zielonego będzie jak znalazł.
+1n Przypinam jej broszkę. Przez chwilę mam wrażenie, że ominęłyśmy w rozmowie jakiś ważny przystanek.
+2z Ja tu od wczoraj ćwiczę przemowę pod prysznicem, a ty mi tak po prostu wyłączasz suszarkę i mówisz najważniejsze zdanie?
+2b Mogę z powrotem włączyć. Albo możesz powiedzieć, czy chcesz.
+2z Chcę. Tylko chciałabym też wiedzieć, czy jutro w świetle dnia dalej będziesz miała na to odwagę.
+@rz 3 października • Bal na dachu
+n Dach wygląda jak ostatni przystanek przed niebem. Pod lampkami Jurko zamontował ławkę, a na tablicy zamiast godzin odjazdów wiszą kartki z życzeniami.
+n „Żeby mi uznali angielski”. „Żeby się odezwał”. „Żeby przestał się odzywać”. Na samym dole ktoś dopisał drukowanymi literami „KUPIĘ GOLFA IV”.
+z Zdałam transport. Na trzy z dwoma minusami. Doktor powiedział, że jak obiecam nie projektować żadnego ronda, to możemy się rozstać w zgodzie.
+b To teraz mogę cię oficjalnie zapytać. Chcesz zostać w Warszawie?
+z Zależy, czy będę miała do kogo wracać. I czy ta osoba nauczy się w końcu zwijać przedłużacz.
+n Z głośników płyną pierwsze takty wolnego kawałka. Żabka wyciąga rękę. Kilka osób z naszego piętra odwraca się w naszą stronę.
+?Zaczyna się wolny.|zPoproszę ją do tańca przy wszystkich.|jPomacham Jurkowi przy ławce.|wOdszukam wzrokiem Wólczytomia.
+1n Kładę jej dłoń na swojej talii. Zaczynamy od nadepnięcia sobie na buty, potem idzie nam już tak dobrze, że ktoś prosi o bis.
+1z Jak ktoś ci powie, że mam dwie lewe nogi, to zaprzeczaj. Mam siedemnaście par świadków.
+2n Jurko macha mi z powrotem widelcem do sałatki. Na ławce obok niego leży elegancko złożona kurtka, żebym nie siedziała na zimnym.
+3n Wólczytom stoi przy barierce. Pokazuje mi telefon, wyłącza go ostentacyjnie i chowa do kieszeni. Z drugiej kieszeni wyjmuje drugi i robi to samo.
++z Hej. Wiem, że są tu tacy, którzy mają ci do zaoferowania dom, samochód i komplet wypoczynkowy. Ja mam dwa bilety do kina i wolne miejsce obok siebie.
++b A jak film będzie kiepski?
++z To się będziemy całować. Jak będzie dobry, to zresztą też.
+-z Pójdę przypilnować muzyki. Jak jeszcze raz puszczą „Jesteś szalona”, przysięgam, że odłączę im prąd. A ty zrób wreszcie coś dla siebie.
+n W kieszeni znajduję czystą kartkę. Piszę „Chcę wracać z…” i zatrzymuję długopis. Tym razem znam dokładny rozkład. Mogę wybrać.
+!Z kim zejdę z dachu?|wWólczytom. Zaryzykuję.|jJurko. Wrócimy piechotą.|zŻabka. Nie czekajmy do niedzieli.
+=w
+@rw 3 października • Po ostatnim tańcu
+b Masz jeszcze ochotę na ten Wiedeń?
+w Pociąg odjeżdża o szóstej. Do tego czasu zdążymy kupić szczoteczki. I chciałbym ci coś powiedzieć, zanim wsiądziemy.
+b Jeśli znowu chodzi o księgową, chciałabym w końcu ustalić stawkę godzinową.
+w Zadzwoniłem i powiedziałem prawdę. Dostałem taki opieprz, że mi się w witrynie odpięły spinki. Należało mi się.
+n Na Centralnym kupujemy dwie różowe szczoteczki, bo innych nie ma. W pociągu zasypia z głową na moim ramieniu. Boli mnie do samego Wiednia.
+@nw Siedem lat później • Piątek
+n Ślub był w oranżerii. Potem dwa porody, remont, pierwszy wspólny kredyt i trzy kolejne kobiety, które w jego telefonie miały nazwę „Serwis klimatyzacji”.
+n Rozwód zajmuje nam dziewięć miesięcy. Sąd ustala opiekę naprzemienną. Tydzień u mnie, tydzień u niego. Zamiana w piątki pod tą samą wiatą.
+w Nie mogę ich dzisiaj zabrać. Wylatuję za godzinę. Mówiłem ci przecież, że mamy otwarcie salonu w Pradze.
+b Mnie mówiłeś. A im? Mały od środy śpi w kurtce, bo obiecałeś, że pojedziecie nocnym pociągiem.
+w Odrobię to. Wezmę ich na dwa tygodnie w grudniu. Tylko mi przypomnij, dobrze?
+n Córka po cichu wyjmuje z walizki piżamę. Syn pyta, czy ten piątek się liczy. Nie wiem, co mu odpowiedzieć. Mnie też już się mylą.
+n Kiedy są ze mną, czekają na niego. Kiedy są u niego, siedzę w kuchni z włączonym radiem, bo w mieszkaniu jest za cicho.
+b Kupuję do obu mieszkań po komplecie szczoteczek. Każde dziecko wybiera swój kolor. Przynajmniej tego nie będą musiały wozić w tę i z powrotem.
+#Co drugi piątek
+=j
+@rj 3 października • Po ostatnim tańcu
+b Pamiętasz, jak pytałeś, czy pójdę z tobą kawałek? To chodźmy. Tylko powoli. Te buty są po tej samej siostrze.
+j Wziąłem plastry. I sprawdziłem, że po drodze są cztery przystanki. Na każdym możesz zmienić zdanie.
+n Na pierwszym biorę go pod rękę. Na drugim kupujemy w okienku zapiekankę. Na trzecim myślę, że przecież może właśnie tak wygląda dorosła miłość.
+n Czwarty mijamy w milczeniu. Jurko niesie moje buty. Tym razem sam ma na nogach zapasowe trampki.
+@mj Dwadzieścia lat później • Niedziela
+n Wzięliśmy ślub w czerwcu. Zespół „Szał Ciał” ciągle grał, choć numer na naklejce był już nieaktualny. Zatańczyłam z nim wszystkie wolne.
+n Mamy dom, sklep, warsztat i wspólną kartę do hurtowni. W każdy piątek Jurko przynosi mi kwiaty. W każdą niedzielę jemy w Zorzy.
+j Dzisiaj, uwaga, zaszalejemy. Zamówiłem ci kompot z czarnej porzeczki zamiast z wiśni.
+b Jurku, przecież ja nie lubię z czarnej porzeczki.
+j Wiem. Dlatego wziąłem też z wiśni.
+n Zna mnie tak dobrze, że od lat nie muszę kończyć zdań. Od jakiegoś czasu coraz rzadziej je zaczynam.
+n Na placu przed sklepem rośnie osiem lip. Pod nimi stoją ławki, które zrobił według mojego projektu. Nikt ich jeszcze nie musiał naprawiać.
+j Bożenka, a ty co taka zamyślona? Chcesz jeszcze kawałek przejść, zanim pojedziemy do domu?
+b Chcę. Tylko daj mi pięć minut. Zaraz cię dogonię.
+n Patrzę na tramwaj. Wyobrażam sobie, że wsiadam, jadę na drugi koniec miasta i tam ktoś czeka. Czasem widzę złote litery. Czasem zielone światło.
+n Do końca życia będę się zastanawiać, co by było, gdybym wtedy zeszła z dachu z kimś innym. A potem dopiję wiśniowy. Jak zawsze.
+#Jak co niedzielę
+=z
+@rz 3 października • Po ostatnim tańcu
+b Wiesz, ja nigdy nie całowałam dziewczyny. A już na pewno nie takiej, która ma nad wejściem monitoring.
+z Atrapa, kochanie. Prawdziwy jest w środku, nad alkoholem.
+n Pierwsza próba kończy się zderzeniem daszków. Przy drugiej odkrywamy, że wystarczy lekko przekręcić głowę. No proszę. W dziekanacie mieli rację.
+b Bokiem.
+z Co?
+b Nic. Spróbujmy jeszcze raz.
+@dz Pięć lat później • Nasze mieszkanie
+n Dla cioci z Łomży jesteśmy „współlokatorkami”. Na parapetówkę kupiła nam jedną podwójną kołdrę i kazała nie robić z niej idiotki.
+n Za pierwsze wspólne oszczędności kupiłyśmy maltipoo. Miał być biały, spokojny i nie gubić sierści. Biały bywa przez kwadrans po kąpieli.
+z Bożena, twój syn zjadł mi narożnik zaproszenia. Znowu. Przypomnij mi, dlaczego nazwałyśmy go Paragon?
+b Bo jest długi, wiecznie się gdzieś zawierusza i jak go nie masz przy sobie, to nagle jest bardzo potrzebny.
+z Dzwoniła babcia. W ogrodzie pod Walencją zmieści się czterdzieści osób. Pyta, czy na ślub przyjedzie ten miły chłopiec z meblami.
+b Jurko? Tak. Przywiezie ławkę. Powiedział, że tym razem specjalnie zrobił miejsce pośrodku dla psa.
+n Na stole leżą dwie próbki papieru, obrączki do przymiarki i plan podróży do Hiszpanii. Żabka wpisuje nas do formularza rezerwacji.
+z O, patrz. „Charakter pobytu”. Służbowy, turystyczny, inne. Co mam zaznaczyć?
+b Inne. I dopisz, że będę brała ślub z najładniejszą dziewczyną na całej Ochocie.
+z Na całej Ochocie? Po pięciu latach? Ja się spodziewałam przynajmniej Mazowsza!
+n Całuję ją, zanim zdąży doliczyć sąsiednie województwa. Paragon ciągnie za przedłużacz. Po raz pierwszy od pięciu lat obie mamy wolną niedzielę.
+#Dwie współlokatorki i Paragon`.split(/\r?\n/),$=id=>document.getElementById(id)
+const names={b:'Bożenka',z:'Żabka',w:'Wólczytom',j:'Jurko',n:'Moje myśli'},colors={b:'#ac2240',z:'#09654b',w:'#392540',j:'#285282',n:'#7d354a'}
+const endings=story.filter(x=>x.startsWith('#')).map(x=>x.slice(1))
+function read(k,d){try{return JSON.parse(localStorage.getItem('ljs1'+k))??d}catch{return d}}
+function save(k,d){try{localStorage.setItem('ljs1'+k,JSON.stringify(d))}catch{}}
+let state=read('save',null),seen=read('seen',[]),sound=read('music',true),ctx,master,timer,tick=0,next=0,scene='',line,trail,playing=false
+function note(n,t,d,v,type='sine'){
+ let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=440*2**((n-69)/12)
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+d)
+ o.connect(g).connect(master);o.start(t);o.stop(t+d+.03)
+}
+function schedule(){
+ if(!ctx||ctx.state!=='running'||!sound)return
+ if(next<ctx.currentTime)next=ctx.currentTime+.06
+ while(next<ctx.currentTime+.42){
+ let night='nd'.includes(scene[0]),bar=Math.floor(tick/8)%8,s=tick%8,ch=[[41,57,60,64,67],[43,55,59,62,69],[40,55,59,62,67],[45,57,60,64,71],[38,53,57,60,64],[43,55,59,62,65],[36,55,59,64,67],[36,52,55,58,62]][bar]
+ let dt=night?.355:.286,lead=[[76,74,72,69],[71,74,79,76],[74,71,67,71],[72,76,83,81],[77,76,72,69],[71,74,77,79],[76,72,67,64],[70,72,74,67]][bar]
+ if(!s||s===5)note(ch[0]+(s?12:0),next,1.45,.115,'triangle')
+ if([0,3,6].includes(s))ch.slice(1).forEach((n,i)=>note(n,next+.024*i,1.32,s?.023:.045))
+ if([0,3,4,6].includes(s)&&((tick%128)<64||s===0||s===4)){let n=lead[[0,3,4,6].indexOf(s)]-(night?12:0);note(n,next,1.18,.063);note(n+12,next+.012,.46,.012);note(n,next+dt*1.5,.9,.011)}
+ next+=dt;tick++
+ }}
+function audio(){
+ $('music').textContent=sound?'♫':'♫ ×';$('music').setAttribute('aria-pressed',sound)
+ if(!sound||document.hidden){ctx?.suspend();return}
+ if(!window.AudioContext)return
+ if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.45;master.connect(ctx.destination);timer=setInterval(schedule,165)}
+ ctx.resume().then(schedule)
+}
+$('music').onclick=()=>{sound=!sound;save('music',sound);audio()}
+document.onvisibilitychange=()=>{if(ctx)audio()}
+$('music').textContent=sound?'♫':'♫ ×'
+function route(answers){
+ let rows=[],place='',last='',end='',hearts=0,late=false
+ for(let raw of story){
+ if(!raw)continue
+ if(raw[0]==='='){end=raw[1];continue}
+ if(end&&end!==last)continue
+ if(raw[0]==='@'){place=raw.slice(1);continue}
+ let unlock=hearts>=3&&late
+ if('123'.includes(raw[0])){if(+raw[0]!==last)continue;raw=raw.slice(1)}
+ if('+-'.includes(raw[0])){if((raw[0]==='+')!==unlock)continue;raw=raw.slice(1)}
+ let kind=raw[0],parts=raw.slice(1).trim().split('|'),msg=parts.shift(),row={place,kind,msg,parts}
+ rows.push(row)
+ if(parts.length){
+ if(kind==='!'&&!unlock)parts.pop()
+ let id=rows.length-1,answer=answers[id]
+ if(!parts[answer])break
+ let who=parts[answer][0]
+ if(who==='z'){hearts++;if(place.startsWith('rz')||msg==='Wyłączam suszarkę.')late=true}
+ last=kind==='!'?who:answer+1
+ }
+ }
+ return rows
+}
+function btn(text,fn,target='list'){let el=document.createElement('button');el.textContent=text;el.onclick=e=>{e.stopPropagation();fn()};$(target).append(el)}
+function popup(title,info){$('heading').textContent=title;$('info').textContent=info;$('list').replaceChildren();$('modal').showModal()}
+$('close').onclick=()=>$('modal').close()
+function back(i){
+ state.i=i
+ for(let k in state.answers)if(+k>=i)delete state.answers[k]
+ $('modal').close();render()
+}
+$('log').onclick=()=>{
+ popup('Moje wybory','Wróć do dowolnej decyzji. Kolejne wybory zostaną cofnięte.')
+ for(let [k,v] of Object.entries(state.answers))btn('↶  '+trail[k].parts[v].slice(1),()=>back(+k))
+ if(!Object.keys(state.answers).length)$('info').textContent='Pierwszy wybór jeszcze przed tobą.'
+}
+$('album').onclick=()=>{
+ popup('Zakończenia',seen.length===3?'Wszystkie historie odkryte ♥':'Wskazówka: czasem warto zwrócić uwagę na osobę, z którą dzielisz pokój.')
+ endings.forEach((s,i)=>{let p=document.createElement('p');p.textContent=seen.includes(s)?'♥  '+s:'♡  Zakończenie '+(i+1);$('list').append(p)})
+}
+function home(){
+ playing=false;scene='';$('stage').className='title';$('home').hidden=false;$('play').hidden=true
+ $('home').style.backgroundImage=$('bg').style.backgroundImage='url('+art.cover+')'
+ $('resume').hidden=!state;$('start').className=state?'':'primary';$('album').textContent='Zakończenia  '+seen.length+'/3'
+}
+function render(){
+ playing=true;$('stage').className='';$('play').hidden=false;$('home').hidden=true
+ trail=route(state.answers);line=trail[state.i]
+ if(!line){state=null;home();return}
+ save('save',state)
+ let {place,kind,msg,parts}=line,ask=!!parts.length,done=kind==='#',who=ask||done?'b':kind
+ if(place!==scene){
+ scene=place;let [key,...label]=place.split(' ')
+ $('where').textContent='✦  '+label.join(' ');$('bg').style.backgroundImage='url('+art[key[0]]+')'
+ $('cast').replaceChildren()
+ for(let p of 'b'+key.slice(1)){let img=new Image();img.src=art[p];img.alt=names[p];img.dataset.p=p;$('cast').append(img)}
+ $('cast').animate?.([{opacity:0},{opacity:1}],{duration:280})
+ }
+ for(let img of $('cast').children)img.className=!done&&!ask&&who!=='n'&&img.dataset.p!==who?'dim':''
+ $('name').textContent=done?'♥  Koniec':ask?'Twój wybór':names[who]
+ $('name').style.backgroundColor=colors[who]
+ $('panel').className=ask||done?'ask':''
+ $('words').textContent=done?'♥  '+msg+'  ♥':msg
+ $('words').animate?.([{opacity:.25},{opacity:1}],{duration:155})
+ $('more').hidden=ask||done;$('finish').hidden=!done;$('prev').disabled=!state.i;$('options').replaceChildren()
+ parts.forEach((p,i)=>btn(p.slice(1),()=>choose(i),'options'))
+ if(done&&!seen.includes(msg)){seen.push(msg);save('seen',seen)}
+}
+function choose(i){if(!line.parts[i])return;state.answers[state.i]=i;state.i++;render()}
+function advance(){if(playing&&!line.parts.length&&line.kind!=='#'){state.i++;render()}}
+function begin(){state={i:0,answers:{}};$('modal').close();audio();render()}
+$('start').onclick=()=>{if(!state)return begin();popup('Zacząć od nowa?','Zastąpisz bieżący zapis. Odkryte zakończenia zostaną w albumie.');btn('Tak, nowa gra',begin)}
+$('resume').onclick=()=>{audio();render()}
+$('prev').onclick=()=>{if(state.i)back(state.i-1)}
+$('retry').onclick=()=>back(+Object.keys(state.answers).at(-1))
+$('endmenu').onclick=$('menu').onclick=home
+$('play').onclick=e=>{if(!e.target.closest('button,header'))advance()}
+document.onkeydown=e=>{
+ if($('modal').open||e.repeat||!playing)return
+ if(e.key==='Escape')home()
+ else if(e.key==='ArrowLeft')$('prev').click()
+ else if(['1','2','3'].includes(e.key))choose(+e.key-1)
+ else if(e.key==='ArrowRight'||(e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'){e.preventDefault();advance()}
+}
+for(let i=0;i<10;i++){let l=document.createElement('i');l.style.left=(i*12+4)+'%';l.style.animationDelay=-i*3.7+'s';l.style.animationDuration=12+i%5*2+'s';$('leaves').append(l)}
+home()
+</script></body></html>
