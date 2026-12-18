@@ -38,10 +38,20 @@ dialog{color:inherit;width:min(90%,490px);padding:28px;max-height:85dvh;text-ali
 @media(max-height:550px){#actions{margin-bottom:3vh;font-size:14px;flex-direction:row;gap:7px}#actions button{padding:.45em 1em}#panel{bottom:4%;padding:16px 3% 18px;width:94%;min-height:26%}#name{font-size:14px;padding:.2em 1em}#words{font-size:15px;line-height:1.25}#more{font-size:11px;bottom:4px}#options{gap:5px;margin-top:6px}#options button,#finish button{font-size:13px;padding:5px}#cast{top:16%}#music,header{font-size:12px}#panel.ask{padding:10px;max-height:72%}.ask #name{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #credits{margin:12px auto;font:italic clamp(16px,1.5vw,23px)/1.35 Georgia,serif;color:#851c3c;text-wrap:balance}#credits small{display:block;margin-top:5px;font:600 14px 'Segoe UI',sans-serif}#panel:has(#finish:not([hidden])){max-height:80dvh;overflow:auto}#panel:has(#finish:not([hidden])) #name{display:none}
+.authors{display:flex;justify-content:space-evenly;gap:12px;margin:18px auto 0;padding-top:15px;border-top:1px solid #deb294;max-width:680px}
+.authors dt{font:600 14px 'Segoe UI',sans-serif;color:#943550}
+.authors dd{margin:3px 0 0;font:bold 19px Georgia,serif;color:#44182c}
+@media(max-width:600px){.authors{flex-direction:column;gap:10px}}
+#panel:has(#finish:not([hidden])){max-height:min(75dvh,calc(92dvh - 100px));overscroll-behavior:contain;touch-action:pan-y}
 </style></head>
 <body><main id="stage" class="title"><div id="bg"></div><div id="home" aria-label="Łeb jak sklep — A Very Polish Dating Sim"><div id="actions"><button id="resume" class="primary">▶ Kontynuuj</button><button id="start">♥ Nowa gra</button><button id="album">Zakończenia</button></div></div>
 <div id="play" hidden><div id="cast"></div><header><div id="where"></div><nav><button id="prev">↶ Wstecz</button><button id="log">Wybory</button><button id="menu">Menu</button></nav></header>
-<section id="panel" aria-live="polite"><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="credits" hidden>„Serce to jedyny sklep, w którym najtrudniej powiedzieć: poproszę.”<small>— Bożenka</small></div><div id="finish" hidden><button id="retry">Zmień wybór</button><button id="endmenu" class="primary">Do menu</button></div></section></div>
+<section id="panel" aria-live="polite"><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="credits" hidden>„Serce to jedyny sklep, w którym najtrudniej powiedzieć: poproszę.”<small>— Bożenka</small>
+<dl class="authors">
+ <div><dt>Pomysł:</dt><dd>Nieduży Wójt</dd></div>
+ <div><dt>Wykonanie:</dt><dd>Dżepetto</dd></div>
+ <div><dt>Wyslopował:</dt><dd>Daukszu</dd></div>
+</dl></div><div id="finish" hidden><button id="retry">Zmień wybór</button><button id="endmenu" class="primary">Do menu</button></div></section></div>
 <div id="leaves"></div><button id="music" aria-label="Muzyka" title="Włącz lub wycisz muzykę">♫</button>
 <dialog id="modal"><h2 id="heading"></h2><div id="list"></div><p id="info"></p><button id="close" class="primary">Wróć</button></dialog></main>
 <script>
