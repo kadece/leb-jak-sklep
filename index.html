@@ -37,10 +37,11 @@ dialog{color:inherit;width:min(90%,490px);padding:28px;max-height:85dvh;text-ali
 @media(max-aspect-ratio:1/1){#home{background-position:center 31%;background-size:100% auto}#actions{flex-direction:column;margin-bottom:10dvh;font-size:18px;gap:14px}#cast{inset:19% 0 auto;height:70%}#cast img:only-child{max-width:80%}#cast img+img,#cast img:has(+img){max-width:55%;margin:0 -4%}header{display:block;top:2%}nav{justify-content:start;margin-top:9px}#music{top:2%;font-size:13px}#panel{width:91%;bottom:4%;padding:27px 5% 30px;min-height:28%}#where{width:fit-content}#words{font-size:clamp(16px,4.7vw,22px)}#options button{font-size:15px}#panel.ask{max-height:55%;overflow:visible}.ask #name{display:none}#finish{gap:7px;font-size:14px}}
 @media(max-height:550px){#actions{margin-bottom:3vh;font-size:14px;flex-direction:row;gap:7px}#actions button{padding:.45em 1em}#panel{bottom:4%;padding:16px 3% 18px;width:94%;min-height:26%}#name{font-size:14px;padding:.2em 1em}#words{font-size:15px;line-height:1.25}#more{font-size:11px;bottom:4px}#options{gap:5px;margin-top:6px}#options button,#finish button{font-size:13px;padding:5px}#cast{top:16%}#music,header{font-size:12px}#panel.ask{padding:10px;max-height:72%}.ask #name{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#credits{margin:12px auto;font:italic clamp(16px,1.5vw,23px)/1.35 Georgia,serif;color:#851c3c;text-wrap:balance}#credits small{display:block;margin-top:5px;font:600 14px 'Segoe UI',sans-serif}#panel:has(#finish:not([hidden])){max-height:80dvh;overflow:auto}#panel:has(#finish:not([hidden])) #name{display:none}
 </style></head>
 <body><main id="stage" class="title"><div id="bg"></div><div id="home" aria-label="Łeb jak sklep — A Very Polish Dating Sim"><div id="actions"><button id="resume" class="primary">▶ Kontynuuj</button><button id="start">♥ Nowa gra</button><button id="album">Zakończenia</button></div></div>
 <div id="play" hidden><div id="cast"></div><header><div id="where"></div><nav><button id="prev">↶ Wstecz</button><button id="log">Wybory</button><button id="menu">Menu</button></nav></header>
-<section id="panel" aria-live="polite"><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="finish" hidden><button id="retry">Zmień wybór</button><button id="endmenu" class="primary">Do menu</button></div></section></div>
+<section id="panel" aria-live="polite"><div id="name"></div><div id="words"></div><div id="options"></div><div id="more">Dalej ▶</div><div id="credits" hidden>„Serce to jedyny sklep, w którym najtrudniej powiedzieć: poproszę.”<small>— Bożenka</small></div><div id="finish" hidden><button id="retry">Zmień wybór</button><button id="endmenu" class="primary">Do menu</button></div></section></div>
 <div id="leaves"></div><button id="music" aria-label="Muzyka" title="Włącz lub wycisz muzykę">♫</button>
 <dialog id="modal"><h2 id="heading"></h2><div id="list"></div><p id="info"></p><button id="close" class="primary">Wróć</button></dialog></main>
 <script>
@@ -99,7 +100,7 @@ z Ty! Wiedziałam, że los mi w końcu wynagrodzi to, że dwa lata mieszkałam z
 b To przy oknie. Muszę rano wystawić zioła na słońce. A ty masz w ogóle jakieś rzeczy poza tymi szpilkami?
 z W drugiej walizce mam niższe szpilki. I czajnik. Wstawiam wodę, ty opowiadaj, czemu masz na rękawie perfumy mojego byłego.
 b Wólczytom?! Przecież my się znamy od godziny. To znaczy ja z nim. To znaczy ja z tobą w sumie też.
-z Spokojnie, chodziliśmy ze sobą sześć tygodni. On ze mną cztery. Resztę dowiedziałam się z oznaczeń na zdjęciach.
+z Spokojnie, chodziliśmy ze sobą sześć tygodni. On ze mną cztery. Reszty dowiedziałam się z oznaczeń na zdjęciach.
 n Śmieje się, ale trzeci raz maluje ten sam paznokieć. W czajniku skacze kamień wielkości orzecha włoskiego.
 ?O co ją zapytać?|bMyślisz, że mam u niego szanse?|zA ciebie kto wtedy przytulił?|bDa się odkamienić czajnik ogórkową?
 1z Kochana, u niego ma szansę nawet paczkomat, jeśli stoi na atrakcyjnej działce. Co wcale nie znaczy, że masz nie próbować.
@@ -112,7 +113,7 @@ n Śmieje się, ale trzeci raz maluje ten sam paznokieć. W czajniku skacze kami
 z Słyszałam o tym dachu. Jakbyś potrzebowała kogoś, kto potrafi w trzy minuty załatwić osiemdziesiąt metrów lampek, to znam dziewczynę.
 b Niech zgadnę. Ma pięć par szpilek i mieszka przy drzwiach?
 z Siedemnaście. Pięć to ja mam czarnych.
-@mj 2 października • Bar Mleczny Zorza
+@mj 3 października • Bar Mleczny Zorza
 n O ósmej rano Jurko siedzi już nad talerzem leniwych. Na serwetce rozrysował dach, zaznaczył strony świata i plamę po kompocie opisał jako „staw”.
 j Zmierzyłem windę. Paleta wejdzie po skosie, człowiek już nie. Musimy się zdecydować, co bardziej potrzebne na górze.
 b A gdyby zrobić przystanek? Taki jak nasz, zanim go wymienili na tę szklaną gablotę. Z długą ławką i tablicą odjazdów.
@@ -131,7 +132,7 @@ j To zróbmy ławkę dla dwojga. Tylko trzeba ustalić, ile odstępu dać międz
 j Mam jeszcze jedno pytanie. Jak już zbuduję ten przystanek, to mogę na nim w piątek na ciebie zaczekać?
 b Możesz. Tylko proszę cię, nie rezygnuj przez to z całej imprezy.
 j Dobrze. Wezmę sobie sałatkę.
-@kw 2 października • Dziedziniec
+@kw 3 października • Dziedziniec
 w Przystanek dla zakochanych! Genialne. Załatwiłem sponsora. W zamian za logo na rozkładzie mamy samochód z kierowcą i kolację dla dwojga.
 b A na co nam kierowca? Jurko ma busa. I od kiedy na zebraniu komitetu balowego są tylko dwie osoby?
 w Od kiedy pozostali członkowie komitetu uznali, że woleliby dostać pieniądze. Zresztą zobacz, gdzie cię zabieram.
@@ -144,7 +145,7 @@ w Właśnie dlatego przydałby im się ktoś taki jak ty. Ja potrafię wejść d
 1n Przez całe popołudnie rysuję na kalce korony lip. Po raz pierwszy ktoś potraktował mój pomysł tak poważnie, że muszę go porządnie przygotować.
 2w Znam budkę przy Hali Mirowskiej. Tylko obiecaj, że tego nikomu nie powiesz. Mam tam pieczątkę na dziesiątą porcję.
 2n W kolejce oddaje mi swój płaszcz. W kieszeni znajduję kartonik z dziewięcioma pieczątkami. Dziesiątą frytkę dostajemy gratis i dzielimy na pół.
-@nw 2 października • Ostatni tramwaj
+@nw 3 października • Ostatni tramwaj
 n Wieczorem pada. Wólczytom trzyma nade mną parasol, choć sam ma dach kryty blachą na rąbek. Krople dzwonią o jego kominy.
 w Jak byłem mały, ojciec zabierał mnie w niedzielę do salonu. Siadaliśmy w witrynie i zgadywaliśmy, dokąd idą ludzie.
 w Każdemu wymyślałem coś fajnego. Ten jedzie nad morze. Ta niesie w torbie szczeniaka. A potem wracaliśmy do domu i ojciec otwierał laptop.
@@ -160,7 +161,7 @@ w Jakbym powiedział, że ze śliczną dziewczyną, to musiałbym do rana tłuma
 2w Od jakiejś godziny mam szczerą nadzieję, że nie. Za to od dwóch minut wiem, że jestem kompletnym idiotą.
 2b To całe szczęście, bo już się bałam, że będę ci musiała to delikatnie uświadomić.
 n Odjeżdżam sama. Zza tylnej szyby widzę, jak stoi na deszczu. Parasol wciąż trzyma wyciągnięty w bok, tam gdzie przed chwilą byłam.
-@nz 2 października • Nocny pod akademikiem
+@nz 3 października • Nocny pod akademikiem
 z Pięknie. Wyglądasz, jakby cię ktoś przeciągnął przez myjnię razem z maluchem. Chodź pod daszek, mam gorącą czekoladę.
 b Co ty tu robisz o pierwszej? Miałaś być na otwarciu tego modnego klubu w dawnej kotłowni.
 z Byłam. Muzyka jak przy wymianie pionów, drinki po sześć dych. W dodatku zobaczyłam twoją relację z parasolem. Pomyślałam, że kupię dwie.
@@ -180,7 +181,7 @@ z I właśnie dlatego drugie pół wie o mnie wszystko. Czasem bym chciała powi
 z Chodź. Jutro mam zaliczenie z planowania transportu. Jak jeszcze raz obleję, to będę musiała zostać w Warszawie na zawsze.
 b A nie chcesz?
 z Zapytaj mnie w piątek.
-@dj 3 października • Próba generalna
+@dj 4 października • Próba generalna
 n Budzi mnie dźwięk piłki do metalu. Przez trzy sekundy jestem pewna, że znowu śpię u siebie w domu, a tata wreszcie zabrał się za antenę.
 j Dzień dobry. Żabka mnie wpuściła. Twoja półka wisi, a to, co słyszysz, to prace ratunkowe przy rozkładzie jazdy.
 b Jurko, jest siódma dziesięć. Czemu w moim pokoju stoi prawdziwy znak przystankowy? I dlaczego jest na nim nazwa naszej wsi?
@@ -198,7 +199,7 @@ j Bożenka, on nam nie uciekł. Ja ci powiedziałem, że jest o siedemnastej. Ch
 j Ja cię kocham, Bożenka. Mówię teraz, bo wieczorem jak włączą muzykę, to będę musiał krzyczeć. A nie chcę, żeby to zabrzmiało jak pretensja.
 b Nie umiem ci odpowiedzieć tym samym. Myślałam, że jak tu przyjadę, to w końcu będę wiedzieć, czego chcę.
 j Ja też myślałem, że będę robił stoły. A od poniedziałku mamy sześć godzin chemii klejów. Możemy chwilę nie wiedzieć.
-@mw 3 października • Obiad na koszt firmy
+@mw 4 października • Obiad na koszt firmy
 n Wólczytom siedzi pod ceratową tabliczką „NACZYNIA ODNOSIMY DO OKIENKA”. Przed nim cztery porcje pierogów i teczka z moim nazwiskiem.
 w Mam dobrą wiadomość. Sponsor zobaczył twoje rysunki i chce postawić takie przystanki w pięciu miejscowościach. Zaczynamy od twojej.
 b Naprawdę? Na tym placu przed sklepem? Przecież tam nawet na kosz na śmieci od trzech lat gmina nie ma pieniędzy.
@@ -216,7 +217,7 @@ n Mam ochotę cisnąć w niego talerzem. Najbardziej za to, że pamiętam, jak w
 2b Wiem, ile mnie kosztowałoby to jedno „tak”. A znamy się dopiero od wtorku.
 w Dobra. Dziś na dachu żadnego logo. Nie wiem, co zrobię jutro, ale dzisiaj chcę z tobą zatańczyć. Wolno mi chociaż tyle?
 n Zanim odpowiem, telefon wibruje. Wiadomość od Żabki. „SOS. Przynieś suszarkę, taśmę i coś, w czym można godnie umrzeć”.
-@dz 3 października • Godzina do balu
+@dz 4 października • Godzina do balu
 z Nie śmiej się. Przykleiłam sobie osiemdziesiąt metrów lampek do szyldu. Chciałam sprawdzić, czy działają, a potem zadzwoniła mama.
 b Działają. Z przystanku widziałam, jak mrugasz w rytm „Białego misia”. Siadaj na łóżku i nie ruszaj klimatyzatorem.
 n Rozgrzewam klej suszarką. Żabka siedzi wyjątkowo cicho. Na poduszce obok niej widzę otwarty zeszyt do hiszpańskiego i dwa bilety do kina.
@@ -232,7 +233,7 @@ z Bożenka, obiecaj, że jak cię o coś zapytam, to jutro dalej będziemy mogł
 2z Ja tu od wczoraj ćwiczę przemowę pod prysznicem, a ty mi tak po prostu wyłączasz suszarkę i mówisz najważniejsze zdanie?
 2b Mogę z powrotem włączyć. Albo możesz powiedzieć, czy chcesz.
 2z Chcę. Tylko chciałabym też wiedzieć, czy jutro w świetle dnia dalej będziesz miała na to odwagę.
-@rz 3 października • Bal na dachu
+@rz 4 października • Bal na dachu
 n Dach wygląda jak ostatni przystanek przed niebem. Pod lampkami Jurko zamontował ławkę, a na tablicy zamiast godzin odjazdów wiszą kartki z życzeniami.
 n „Żeby mi uznali angielski”. „Żeby się odezwał”. „Żeby przestał się odzywać”. Na samym dole ktoś dopisał drukowanymi literami „KUPIĘ GOLFA IV”.
 z Zdałam transport. Na trzy z dwoma minusami. Doktor powiedział, że jak obiecam nie projektować żadnego ronda, to możemy się rozstać w zgodzie.
@@ -251,7 +252,7 @@ n Z głośników płyną pierwsze takty wolnego kawałka. Żabka wyciąga rękę
 n W kieszeni znajduję czystą kartkę. Piszę „Chcę wracać z…” i zatrzymuję długopis. Tym razem znam dokładny rozkład. Mogę wybrać.
 !Z kim zejdę z dachu?|wWólczytom. Zaryzykuję.|jJurko. Wrócimy piechotą.|zŻabka. Nie czekajmy do niedzieli.
 =w
-@rw 3 października • Po ostatnim tańcu
+@rw 4 października • Po ostatnim tańcu
 b Masz jeszcze ochotę na ten Wiedeń?
 w Pociąg odjeżdża o szóstej. Do tego czasu zdążymy kupić szczoteczki. I chciałbym ci coś powiedzieć, zanim wsiądziemy.
 b Jeśli znowu chodzi o księgową, chciałabym w końcu ustalić stawkę godzinową.
@@ -268,7 +269,7 @@ n Kiedy są ze mną, czekają na niego. Kiedy są u niego, siedzę w kuchni z w�
 b Kupuję do obu mieszkań po komplecie szczoteczek. Każde dziecko wybiera swój kolor. Przynajmniej tego nie będą musiały wozić w tę i z powrotem.
 #Co drugi piątek
 =j
-@rj 3 października • Po ostatnim tańcu
+@rj 4 października • Po ostatnim tańcu
 b Pamiętasz, jak pytałeś, czy pójdę z tobą kawałek? To chodźmy. Tylko powoli. Te buty są po tej samej siostrze.
 j Wziąłem plastry. I sprawdziłem, że po drodze są cztery przystanki. Na każdym możesz zmienić zdanie.
 n Na pierwszym biorę go pod rękę. Na drugim kupujemy w okienku zapiekankę. Na trzecim myślę, że przecież może właśnie tak wygląda dorosła miłość.
@@ -287,7 +288,7 @@ n Patrzę na tramwaj. Wyobrażam sobie, że wsiadam, jadę na drugi koniec miast
 n Do końca życia będę się zastanawiać, co by było, gdybym wtedy zeszła z dachu z kimś innym. A potem dopiję wiśniowy. Jak zawsze.
 #Jak co niedzielę
 =z
-@rz 3 października • Po ostatnim tańcu
+@rz 4 października • Po ostatnim tańcu
 b Wiesz, ja nigdy nie całowałam dziewczyny. A już na pewno nie takiej, która ma nad wejściem monitoring.
 z Atrapa, kochanie. Prawdziwy jest w środku, nad alkoholem.
 n Pierwsza próba kończy się zderzeniem daszków. Przy drugiej odkrywamy, że wystarczy lekko przekręcić głowę. No proszę. W dziekanacie mieli rację.
@@ -402,7 +403,7 @@ function render(){
  $('panel').className=ask||done?'ask':''
  $('words').textContent=done?'♥  '+msg+'  ♥':msg
  $('words').animate?.([{opacity:.25},{opacity:1}],{duration:155})
- $('more').hidden=ask||done;$('finish').hidden=!done;$('prev').disabled=!state.i;$('options').replaceChildren()
+ $('more').hidden=ask||done;$('credits').hidden=$('finish').hidden=!done;$('prev').disabled=!state.i;$('options').replaceChildren()
  parts.forEach((p,i)=>btn(p.slice(1),()=>choose(i),'options'))
  if(done&&!seen.includes(msg)){seen.push(msg);save('seen',seen)}
 }
